@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Aplikasi Premium Fiqi Pedia</title>
+    <style>
+        /* CSS Variables untuk Tema Biru Estetik */
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-blue: #93c5fd;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Background Ringan (Tanpa Animasi Berat) */
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .store-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .store-time {
+            font-size: 0.9rem;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Hero Section & Info */
+        .hero {
+            text-align: center;
+            padding: 2rem 1.5rem 1.5rem 1.5rem;
+        }
+
+        .hero h1 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Info Box Dioptimalkan (Tanpa Blur) */
+        .info-box {
+            background: var(--white);
+            border-left: 4px solid var(--secondary-blue);
+            padding: 1rem 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.05);
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .info-box ul { list-style: none; }
+        .info-box li { position: relative; padding-left: 20px; margin-bottom: 5px; }
+        .info-box li::before {
+            content: "•";
+            color: var(--secondary-blue);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--white);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            background: var(--white);
+            transition: border-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.05);
+        }
+
+        .search-input:focus {
+            border-color: var(--secondary-blue);
+        }
+
+        /* Catalog Grid */
+        .catalog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        /* Product Card Ringan */
+        .product-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-blue);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            will-change: transform; /* Optimasi render */
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.15);
+            background: var(--secondary-blue);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        /* Pop-up Modal Ringan */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .modal-desc {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .btn-wa {
+            display: block;
+            background: #25d366;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .btn-wa:hover {
+            background: #20b858;
+        }
+
+        .btn-close {
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            padding: 5px 15px;
+        }
+
+        .btn-close:hover {
+            color: #ef4444;
+        }
+
+        /* Floating Button WhatsApp */
+        .floating-wa-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25d366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: transform 0.2s ease;
+        }
+
+        .floating-wa-btn:hover {
+            transform: scale(1.05);
+            background: #20b858;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--primary-blue);
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 600px) {
+            .catalog-container {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            .product-card {
+                font-size: 0.85rem;
+                padding: 1rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="store-title">🛒 FIQIPEDIA STORE</div>
+        <div class="store-time" id="live-clock">Memuat waktu...</div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>KATALOG GRUP</h1>
+            
+            <div class="info-box">
+                <ul>
+                    <li>Klik nama produk untuk melihat detail dan memesan.</li>
+                    <li><strong>Ingin beli apk premium murah? Langsung hubungi admin sekarang!</strong></li>
+                    <li>Jika tidak ada produk yang diinginkan, tanyakan ke admin dahulu!</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari aplikasi premium disini..." onkeyup="filterProducts()">
+        </div>
+
+        <div class="catalog-container" id="catalog">
+            <!-- Data akan dimuat melalui JavaScript -->
+        </div>
+    </main>
+
+    <!-- Pop-up -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="modal-title">Nama Aplikasi</h3>
+            <p class="modal-desc">Dapatkan akses <b>Reseller Aplikasi Premium Murah</b> dengan pelayanan terbaik. Pesan sekarang melalui Admin!</p>
+            <a id="wa-link" href="#" class="btn-wa" target="_blank">📲 Pesan via WhatsApp</a>
+            <span class="btn-close" onclick="closeModal()">Kembali</span>
+        </div>
+    </div>
+
+    <!-- Tombol Mengambang (Floating Action Button) -->
+    <a href="https://wa.me/6287715125270?text=Halo%20Admin%20Fiqi%20Pedia,%20saya%20tertarik%20untuk%20beli%20apk%20premium%20murah.%20Bisa%20minta%20info%20detailnya?" class="floating-wa-btn" target="_blank">
+        💬 Beli Apk Murah? Hubungi Admin
+    </a>
+
+    <footer>
+        &copy; <span id="year"></span> Fiqi Pedia Store. All Rights Reserved.
+    </footer>
+
+    <script>
+        // List Lengkap Produk
+        const products = [
+            "ABOUT US", "ADOBE", "AI PERPLEXITY", "ALIGHT MOTION", "AMAZON PRIME", "APPLE ARCADE", "APPLE MUSIC", 
+            "AVIRA", "BEIN SPORTS", "BEUTY PLUS", "BSTATION", "CAMSCANNER", "CANVA", "CAPCUT", "CATCHPLAY", 
+            "CEK AI", "CEK TURNITIN", "CHATGPT", "CLAUDE AI", "CRUNCHYROLL", "DAZZCAM", "DEEPL", "DISCORD", 
+            "DISNEY", "DM FF", "DM GANDA", "DRAKOR ID", "DRAMABOX", "DUOLINGO", "FIZZO", "FLEXTV", "FLICKREELS", 
+            "FORM GARANSI", "FORM NETFLIX", "GAGAOOLALA", "GAMES ANDROID", "GDRIVE", "GEMINI AI", "GETCONTACT", 
+            "GRAMMARLY", "GROK AI", "HBO", "ILOVEPDF", "IQIYI", "JASBUG", "LIGHTROOM", "LOKLOK", "MANGOTV", 
+            "MEITU", "MELOLO", "MICROSOFT", "MICROSOFT 365", "MOVIEBOX", "NETFLIX", "OLDROLL", "PANEL", 
+            "PERPLEXITY", "PHOTOROOM", "PHOTOSHOP", "PICSART", "PIXLR", "QUILLBOT", "RCTI", "REEL SHORT", 
+            "REMINI", "ROBUX GP", "ROBUX VILOG", "SCRIBD", "SHORTMAX", "SHOT SHORT", "SPOTIFY", "STARDUST TV", 
+            "SUNTIK IG", "SUNTIK KOMEN", "SUNTIK TIKTOK", "SUSHIROLL", "TELEGRAM", "TERABOX", "TESTIMONI", 
+            "TIKTOK KOIN", "TRADING VIEW", "TUTOR RESELLER", "UNBLOCK IMEI", "VIDIO", "VIKI", "VISION", "VIU", 
+            "VPN EXPRESS", "VPN HMA", "VPN NORD", "VPN SURFSHARK", "VSCO", "WATTPAD", "WDP", "WDP LUAR INDO", 
+            "WETV", "WIBUKU", "WINK", "WINKIT", "WPS PRO", "YOUKU", "YOUTUBE", "ZOOM"
+        ];
+
+        const catalogContainer = document.getElementById('catalog');
+        const modal = document.getElementById('modal');
+        const waLink = document.getElementById('wa-link');
+        const modalTitle = document.getElementById('modal-title');
+        
+        // Render Katalog (Lebih Cepat Tanpa Delay Animasi Bertumpuk)
+        function renderCatalog() {
+            // Gunakan DocumentFragment untuk render lebih cepat
+            const fragment = document.createDocumentFragment();
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.textContent = product;
+                card.onclick = () => openModal(product);
+                fragment.appendChild(card);
+            });
+            catalogContainer.appendChild(fragment);
+        }
+
+        // Fungsi Buka Modal
+        function openModal(appName) {
+            modalTitle.innerText = appName;
+            const message = encodeURIComponent(`Halo Admin Fiqi Pedia, saya mau order Reseller Apk Premium Murah untuk produk: *${appName}*. Tolong infokan detail harganya ya.`);
+            waLink.href = `https://wa.me/6287715125270?text=${message}`;
+            modal.style.display = 'flex';
+        }
+
+        // Fungsi Tutup Modal
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Fitur Pencarian Dinamis
+        function filterProducts() {
+            const input = document.getElementById('searchInput').value.toUpperCase();
+            const cards = catalogContainer.getElementsByClassName('product-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const txtValue = cards[i].textContent || cards[i].innerText;
+                if (txtValue.toUpperCase().indexOf(input) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        // Live Clock
+        function updateClock() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString('en-GB', options);
+            
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeStr = `${hours}:${minutes}:${seconds} WIB`;
+
+            document.getElementById('live-clock').innerHTML = `📆 ${dateStr} &nbsp;|&nbsp; ⏰ ${timeStr}`;
+            document.getElementById('year').innerText = now.getFullYear();
+        }
+
+        // Inisialisasi
+        renderCatalog();
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Tutup modal jika klik di area kosong
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
